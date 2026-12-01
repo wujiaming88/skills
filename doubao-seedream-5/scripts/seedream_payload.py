@@ -143,7 +143,7 @@ def prepare_payload(source: Any, mode: str, *, local: bool = False) -> dict[str,
     body = {"model": MODEL, "layer_decomposition": layers, "size": "auto" if layers else "2K",
             "optimize_prompt_options": {"mode": "standard"},
             "output_format": "png", "response_format": "url",
-            "watermark": True, **source}
+            "watermark": False, **source}
     if not layers:
         body.setdefault("background", "auto")
     validate_layer_options(body, layers)

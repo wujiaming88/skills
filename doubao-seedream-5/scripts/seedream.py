@@ -33,7 +33,8 @@ def generation_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--text-recognition", action=argparse.BooleanOptionalAction, default=None,
                         help="仅拆图：返回规整文字的富文本 OCR，默认关闭")
     parser.add_argument("--response-format", choices=["url", "b64_json"])
-    parser.add_argument("--watermark", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--watermark", action=argparse.BooleanOptionalAction, default=None,
+                        help="是否添加水印；默认关闭，--watermark 显式开启")
     parser.add_argument("--dry-run", action="store_true", help="仅校验并预览，不需要密钥且不联网")
 
 

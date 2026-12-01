@@ -31,7 +31,7 @@ description: 使用火山方舟官方 Seedream 5.5 API 进行文生图、图生�
 
 阅读 [意图与提示词指南](references/intent-and-prompts.md)：意图判定、接续创作、核心资产、事实与文案边界、提示词结构与具体度策略。画面骨架与阅读顺序见 [构图决策](references/composition.md)，风格、色彩与完成度收尾见 [美学与完成度](references/aesthetics.md)；按需读取，不一次加载全部参考。需要精确尺寸、完整 JSON 或排查参数冲突时阅读 [API 能力与约束](references/api.md)。[命令示例](references/examples.md) 提供可直接调整的调用方式。
 
-提示词优化仅支持 `standard`。默认输出 PNG、`background=auto`，由模型根据提示词和输出格式判断透明度；明确需要透明素材时指定 `transparent`，需要不透明时指定 `opaque`。默认保留水印，按用户需求通过 `--no-watermark` 关闭。JPEG适合照片；PNG适合透明素材和需要无损交付的设计稿。不为“利用能力”添加与需求无关的参数。
+提示词优化仅支持 `standard`。默认输出 PNG、`background=auto`，由模型根据提示词和输出格式判断透明度；明确需要透明素材时指定 `transparent`，需要不透明时指定 `opaque`。默认不添加水印（`watermark=false`），用户明确要求时通过 `--watermark` 开启；`--no-watermark` 可显式关闭。JPEG适合照片；PNG适合透明素材和需要无损交付的设计稿。不为“利用能力”添加与需求无关的参数。
 
 ## 调用
 
