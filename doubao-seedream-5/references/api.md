@@ -22,7 +22,7 @@
 | output_format | png默认 / jpeg；拆图只控制底图格式，图层固定PNG | --output-format |
 | background | auto默认 / opaque / transparent；透明与JPEG输出冲突；拆图禁止传入此字段 | --background |
 | response_format | url默认，24小时有效 / b64_json | --response-format |
-| watermark | boolean，默认true，右下角“AI 生成”水印 | --watermark / --no-watermark |
+| watermark | boolean；本技能默认显式发送false，不添加水印；true开启右下角“AI 生成”水印 | --watermark / --no-watermark |
 
 完整JSON使用 `--request`；仍校验模式和所有字段，未知字段直接拒绝。Seedream 5.5不支持 `sequential_image_generation`（包括disabled）、`sequential_image_generation_options`、`tools` 或 `stream`。
 

@@ -75,8 +75,21 @@ class PayloadTest(unittest.TestCase):
         self.assertEqual(body["background"], "auto")
         self.assertEqual(body["prompt"], text)
         self.assertEqual(body["size"], "2K")
-        self.assertTrue(body["watermark"])
+        self.assertFalse(body["watermark"])
         self.assertNotIn("image", body)
+
+    def test_watermark_defaults_and_overrides_in_all_modes(self) -> None:
+        for mode in ["generate", "edit", "layers"]:
+            source: dict[str, Any] = {"prompt": "测试图片"}
+            if mode != "generate":
+                source["image"] = "https://example.com/input.png"
+            for value in [None, False, True]:
+                with self.subTest(mode=mode, watermark=value):
+                    request = dict(source)
+                    if value is not None:
+                        request["watermark"] = value
+                    body = payload.prepare_payload(request, mode)
+                    self.assertIs(body["watermark"], value is True)
 
     def test_all_ten_fields_and_image_order(self) -> None:
         images = [f"https://example.com/{i}.png" for i in range(10)]
@@ -266,6 +279,26 @@ class IntegrationTest(unittest.TestCase):
         self.assertFalse(sent["body"]["watermark"])
         self.assertEqual((self.out / "image-00.png").read_bytes(), picture())
         self.assertEqual(json.loads(stdout)["usage"]["total_tokens"], 42)
+
+    def test_watermark_cli_and_json_reach_http_request(self) -> None:
+        request = self.root / "request.json"
+        for index, flags in enumerate([[], ["--watermark"], ["--no-watermark"]]):
+            with self.subTest(flags=flags):
+                self.out = self.root / f"cli-{index}"
+                self.queue({"data": [image_item()]})
+                self.assertEqual(self.generate(*flags)[0], 0)
+                self.assertIs(Handler.requests[-1]["body"]["watermark"], index == 1)
+        for index, value in enumerate([None, False, True]):
+            with self.subTest(json_watermark=value):
+                source: dict[str, Any] = {"prompt": "测试图片"}
+                if value is not None:
+                    source["watermark"] = value
+                transport.save_json(request, source)
+                self.queue({"data": [image_item()]})
+                code, _, _ = self.cli("generate", "--request", str(request), "--out",
+                                      str(self.root / f"json-{index}"))
+                self.assertEqual(code, 0)
+                self.assertIs(Handler.requests[-1]["body"]["watermark"], value is True)
 
     def test_edit_posts_data_uri(self) -> None:
         source = self.root / "source.png"
