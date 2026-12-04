@@ -21,14 +21,14 @@ Use this template for every maintained-code implementation or explicitly request
 
 | Gate | Status | Evidence or blocking reason |
 |---|---|---|
-| Change Basis |  |  |
-| Contract |  |  |
-| Impact |  |  |
-| Portfolio |  |  |
-| Baseline |  |  |
-| Execution |  |  |
-| Evaluation |  |  |
-| Handoff |  |  |
+| Gate 1: Establish the Change Basis |  |  |
+| Gate 2: Define the Contract |  |  |
+| Gate 3: Map Impact and Risk |  |  |
+| Gate 4: Design the Test Portfolio |  |  |
+| Gate 5: Prove the Baseline |  |  |
+| Gate 6: Execute Required Evidence |  |  |
+| Gate 7: Evaluate Sufficiency |  |  |
+| Gate 8: Close the Handoff |  |  |
 
 Use `PASS` only when the Gate pass condition is met. Otherwise use `BLOCKED`.
 
@@ -81,6 +81,14 @@ Use the strongest available baseline evidence. Do not write `N/A` without explai
 |---|---|---|---|---|---|---|
 
 Record deselected cases, retries, flakes, timeouts, and environment failures. Never report a recommended or unexecuted command as passing evidence.
+
+For real E2E runs, also record:
+
+- **Executed environment and live dependencies:** identify account/project, region, and any mocked or substituted boundaries without exposing credentials.
+- **Test resources and lifecycle:** resource identifiers, creation/use results, cleanup verification, and retained resources with the reason.
+- **Costs and remaining billing exposure:** distinguish observed charges from estimates; state when costs are unavailable.
+
+Apply [Real E2E Resource Authorization](../SKILL.md#real-e2e-resource-authorization). Report actual access, quota, environment, or explicit user-limit blockers precisely. Missing cost data alone is not an authorization blocker. A functional E2E pass does not prove cleanup succeeded.
 
 ## Coverage and Oracle Quality
 

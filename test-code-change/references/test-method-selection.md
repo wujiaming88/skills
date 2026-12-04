@@ -38,6 +38,8 @@ A test without a discriminating oracle is execution, not proof.
 
 Use the cheapest boundary that contains the failure mechanism. Do not replace a needed integration test with an isolated substitute, or local logic tests with slow end-to-end tests.
 
+When the user explicitly requests real E2E verification, include that journey even if narrower tests also cover individual risks. Exercise the actual application and required live services; mocked service responses or local substitutes do not establish live-cloud E2E evidence. Apply the parent Skill's [Real E2E Resource Authorization](../SKILL.md#real-e2e-resource-authorization) when provisioning or billable usage is necessary.
+
 ## Choose the Design Method
 
 | Risk shape | Preferred method | Selection rule |
