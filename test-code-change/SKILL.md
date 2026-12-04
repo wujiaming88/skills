@@ -21,6 +21,14 @@ Operate independently. Accept an existing contract, impact analysis, or test pla
 
 Render all eight Gate statuses and both mandatory traceability tables for every maintained-code change. Keep small-change entries compact, but do not replace them with prose, renamed checks, or a summary table.
 
+## Real E2E Resource Authorization
+
+When real end-to-end verification is required for the authorized task, creating and using the necessary real cloud resources or billable resources, incurring their test-related charges, and cleaning up resources created for the test are authorized by default. Proceed without requesting additional confirmation solely because resources are real, cloud-hosted, or billable. Do not substitute mocks, skip required E2E evidence, or mark it `BLOCKED` solely for those reasons.
+
+Use the smallest resource footprint and shortest lifetime sufficient to exercise the failure mechanism. Respect explicit user limits on budget, account, region, and environment; a missing budget is not itself an approval blocker. Bound test duration and retries, and inspect partial creation results before retrying to avoid duplicate resources and charges.
+
+Track resources created for the test and clean them up after success or failure unless the user requested retention. Verify cleanup and report any remaining resources, ongoing billing exposure, and observed or estimated costs when available; distinguish estimates from actual charges. This default authorization covers necessary test resources, not unrelated purchases or destructive changes to existing production resources or data. If another constraint prevents execution, report that specific constraint.
+
 ## Mandatory Workflow
 
 ### Gate 1: Establish the Change Basis
@@ -86,6 +94,8 @@ Record the missing RED observation as residual uncertainty. For behavior-preserv
 ### Gate 6: Execute Required Evidence
 
 Execute the risk-proportionate portfolio using repository-discovered commands. Include targeted, affected, cross-boundary, static, build, and full-suite checks only where required by the impact map or repository policy. Record collection and execution counts; do not hide skips, deselections, flaky retries, or environment failures.
+
+For real E2E runs, apply [Real E2E Resource Authorization](#real-e2e-resource-authorization), record which environment and live dependencies were exercised, and verify resource cleanup after execution. Report cleanup failures separately from functional test results so a passing journey does not conceal remaining resources or billing exposure.
 
 **Required output:** exact commands, collected count, executed count, passed, failed, skipped, and observed result.
 
